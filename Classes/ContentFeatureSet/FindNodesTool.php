@@ -45,7 +45,7 @@ class FindNodesTool extends Tool implements ToolConstructor
     {
         parent::__construct(
             name: 'find_nodes',
-            description: 'Searches across the site for nodes matching type, property values, or full-text. Returns lightweight summaries including node addresses for follow-up calls.',
+            description: 'Searches across the site for nodes matching type, property values or full-text. Returns lightweight summaries including node addresses for follow-up calls.',
             inputSchema: new ObjectSchema(properties: [
                 'nodeType' => new StringSchema(description: 'Filter by NodeType, e.g. Neos.Demo:Content.Text'),
                 'searchTerm' => new StringSchema(description: 'Search term to match against text properties of nodes'),
@@ -206,7 +206,7 @@ class FindNodesTool extends Tool implements ToolConstructor
      * Checks whether a node matches all specified criteria.
      *
      * @param array<string, string>|null $propertyFilters
-     * @return string|null The matched property name, or null if the node does not match
+     * @return string|null The matched property name or null if the node does not match
      */
     private function checkNodeMatch(
         Node $node,

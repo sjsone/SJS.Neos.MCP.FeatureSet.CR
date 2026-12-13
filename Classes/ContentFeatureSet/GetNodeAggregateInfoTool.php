@@ -31,7 +31,7 @@ class GetNodeAggregateInfoTool extends Tool implements ToolConstructor
     {
         parent::__construct(
             name: 'get_node_aggregate_info',
-            description: 'Returns comprehensive information about a node aggregate: all occupied dimension space points, properties per variant, shadowing relationships, child nodes, and entity references. Use this to understand the full picture of a node across all dimensions.',
+            description: 'Returns comprehensive information about a node aggregate: all occupied dimension space points, properties per variant, shadowing relationships, child nodes and entity references. Use this to understand the full picture of a node across all dimensions.',
             inputSchema: new ObjectSchema(properties: [
                 "node_address" => (new ObjectSchema(
                     description: "The node address of any node in the aggregate to inspect",

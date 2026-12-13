@@ -31,7 +31,7 @@ class ResolveNodePathTool extends Tool implements ToolConstructor
     {
         parent::__construct(
             name: 'resolve_node_path',
-            description: 'Resolves a human-readable URL path (e.g. /en/about/team or /about.html) to a document node. Returns the node address and metadata, or null if no match is found. Handles partial matches gracefully.',
+            description: 'Resolves a human-readable URL path (e.g. /en/about/team or /about.html) to a document node. Returns the node address and metadata or null if no match is found. Handles partial matches gracefully.',
             inputSchema: new ObjectSchema(properties: [
                 'path' => (new StringSchema(
                     description: "URL path to resolve, e.g. '/en/about/team' or '/about.html'. Leading slash and file extension are optional."
