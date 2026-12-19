@@ -15,9 +15,43 @@ use Neos\Neos\Domain\Service\WorkspaceService;
 use Neos\Flow\Annotations as Flow;
 use Neos\Neos\FrontendRouting\SiteDetection\SiteDetectionResult;
 use SJS\Flow\MCP\Domain\Connection\ServerContext;
+use SJS\Flow\MCP\JsonSchema\ObjectSchema;
+use SJS\Neos\MCP\Domain\ValueObject\WorkspaceOperation;
+use SJS\Neos\MCP\Service\WorkspaceArgumentService;
+use SJS\Neos\MCP\Service\NodeTypeArgumentService;
 
 trait ContentRepositoryTool
 {
+    #[Flow\Inject]
+    protected WorkspaceArgumentService $workspaceArgumentService;
+
+    #[Flow\Inject]
+    protected NodeTypeArgumentService $nodeTypeArgumentService;
+
+    public function initialize(ServerContext $serverContext): void
+    {
+        $this->initializeContentRepositoryArguments($serverContext);
+    }
+
+    protected function initializeContentRepositoryArguments(ServerContext $serverContext): void
+    {
+        $properties = $this->inputSchema instanceof ObjectSchema ? $this->inputSchema->getProperties() : [];
+        foreach (['workspace' => WorkspaceOperation::Read, 'targetWorkspace' => WorkspaceOperation::Write] as $argument => $operation) {
+            if (!isset($properties[$argument])) {
+                continue;
+            }
+            $site = SiteDetectionResult::fromRequest($serverContext->request->getHttpRequest());
+            $workspaces = $this->getContentRepository($serverContext)->findWorkspaces();
+            $this->setArgumentEnum($argument, $this->workspaceArgumentService->getNames($serverContext, $site->contentRepositoryId, $workspaces, $operation));
+        }
+    }
+
+    /** @return list<string> */
+    protected function getNodeTypeArgumentValues(ServerContext $serverContext, ?string $baseType = null, bool $includeAbstract = true): array
+    {
+        return $this->nodeTypeArgumentService->getNames($this->getContentRepository($serverContext)->getNodeTypeManager(), $baseType, $includeAbstract);
+    }
+
     #[Flow\Inject]
     protected WorkspaceService $workspaceService;
 

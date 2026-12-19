@@ -28,6 +28,12 @@ abstract class AbstractAddNodeTool extends Tool implements ToolConstructor
 
     protected string $requiredNodeTypeName = "";
 
+    public function initialize(ServerContext $serverContext): void
+    {
+        $this->initializeContentRepositoryArguments($serverContext);
+        $this->setArgumentEnum('node_type_name', $this->getNodeTypeArgumentValues($serverContext, $this->requiredNodeTypeName, false));
+    }
+
 
     protected static function createInputSchema(): ObjectSchema
     {

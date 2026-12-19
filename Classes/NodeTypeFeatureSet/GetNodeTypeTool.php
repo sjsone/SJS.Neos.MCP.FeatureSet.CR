@@ -23,6 +23,12 @@ class GetNodeTypeTool extends Tool implements ToolConstructor
 {
     use Trait\ContentRepositoryTool;
 
+    public function initialize(ServerContext $serverContext): void
+    {
+        $this->initializeContentRepositoryArguments($serverContext);
+        $this->setArgumentEnum('name', $this->getNodeTypeArgumentValues($serverContext));
+    }
+
     public function __construct(FeatureSetInterface $featureSet)
     {
         parent::__construct(

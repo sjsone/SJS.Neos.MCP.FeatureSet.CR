@@ -33,6 +33,12 @@ class ListDocumentsTool extends Tool implements ToolConstructor
     #[Flow\Inject(name: "SJS.Flow.MCP:MCPLogger", lazy: false)]
     protected LoggerInterface $logger;
 
+    public function initialize(ServerContext $serverContext): void
+    {
+        $this->initializeContentRepositoryArguments($serverContext);
+        $this->setArgumentEnum('nodeType', $this->getNodeTypeArgumentValues($serverContext, 'Neos.Neos:Document'));
+    }
+
     public function __construct(FeatureSetInterface $featureSet)
     {
         parent::__construct(
