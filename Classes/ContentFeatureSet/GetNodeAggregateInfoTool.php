@@ -17,6 +17,7 @@ use SJS\Flow\MCP\Domain\Connection\ServerContext;
 use SJS\Flow\MCP\Domain\MCP\Tool;
 use SJS\Flow\MCP\Domain\MCP\Tool\Annotations;
 use SJS\Flow\MCP\Domain\MCP\Tool\Content;
+use SJS\Flow\MCP\Domain\MCP\Tool\Input;
 use SJS\Flow\MCP\Domain\MCP\ToolConstructor;
 use SJS\Flow\MCP\FeatureSet\FeatureSetInterface;
 use SJS\Flow\MCP\JsonSchema\ObjectSchema;
@@ -132,7 +133,7 @@ class GetNodeAggregateInfoTool extends Tool implements ToolConstructor
             // Build property type map from the NodeType configuration
             $propertyTypes = [];
             foreach ($nodeTypeProperties as $propName => $propConfig) {
-                $propertyTypes[(string) $propName] = $propConfig['type'] ?? 'string';
+                $propertyTypes[(string) $propName] = Input::string(Input::object($propConfig, 'property configuration')['type'] ?? 'string', 'property type');
             }
 
             // Shadowing relationships via the interdimensional variation graph
@@ -226,7 +227,7 @@ class GetNodeAggregateInfoTool extends Tool implements ToolConstructor
         $references = [];
 
         foreach ($nodeTypeProperties as $propertyName => $propertyConfig) {
-            $propertyType = $propertyConfig['type'] ?? 'string';
+            $propertyType = Input::string(Input::object($propertyConfig, 'property configuration')['type'] ?? 'string', 'property type');
             // Only consider non-scalar types (class/interface references)
             if (!\class_exists($propertyType) && !interface_exists($propertyType)) {
                 continue;

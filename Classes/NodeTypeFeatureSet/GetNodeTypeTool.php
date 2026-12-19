@@ -11,6 +11,7 @@ use SJS\Flow\MCP\Domain\Connection\ServerContext;
 use SJS\Flow\MCP\Domain\MCP\Tool;
 use SJS\Flow\MCP\Domain\MCP\Tool\Annotations;
 use SJS\Flow\MCP\Domain\MCP\Tool\Content;
+use SJS\Flow\MCP\Domain\MCP\Tool\Input;
 use SJS\Flow\MCP\JsonSchema\ObjectSchema;
 use SJS\Flow\MCP\JsonSchema\StringSchema;
 use SJS\Flow\MCP\Domain\MCP\ToolConstructor;
@@ -65,7 +66,7 @@ class GetNodeTypeTool extends Tool implements ToolConstructor
      */
     public function retrieveNodeTypeName(array $input): NodeTypeName
     {
-        $nodeTypeNameAsString = $input['name'] ?? null;
+        $nodeTypeNameAsString = Input::string($input['name'] ?? null, 'name');
         $nodeTypeName = NodeTypeName::fromString($nodeTypeNameAsString);
         return $nodeTypeName;
     }

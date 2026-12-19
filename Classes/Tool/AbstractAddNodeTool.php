@@ -16,6 +16,7 @@ use SJS\Flow\MCP\Domain\Connection\ServerContext;
 use SJS\Flow\MCP\Domain\MCP\Tool;
 use SJS\Flow\MCP\Domain\MCP\Tool\Annotations;
 use SJS\Flow\MCP\Domain\MCP\Tool\Content;
+use SJS\Flow\MCP\Domain\MCP\Tool\Input;
 use SJS\Flow\MCP\Domain\MCP\ToolConstructor;
 use SJS\Flow\MCP\JsonSchema\ObjectSchema;
 use SJS\Neos\MCP\FeatureSet\CR\Trait;
@@ -87,7 +88,7 @@ abstract class AbstractAddNodeTool extends Tool implements ToolConstructor
      */
     protected function retrieveParentNodeAggregateId(array $input): NodeAggregateId
     {
-        $parentNodeAggregateIdString = $input["parent_node_aggregate_id"] ?? "";
+        $parentNodeAggregateIdString = Input::string($input["parent_node_aggregate_id"] ?? "", "parent_node_aggregate_id");
         return NodeAggregateId::fromString($parentNodeAggregateIdString);
     }
 
@@ -101,7 +102,7 @@ abstract class AbstractAddNodeTool extends Tool implements ToolConstructor
             return null;
         }
 
-        return PropertyValuesToWrite::fromArray($propertiesArray);
+        return PropertyValuesToWrite::fromArray(Input::object($propertiesArray, "node_properties"));
     }
 
     protected function createCommand(NodeAggregateId $newNodeAggregateId, NodeAddress $nodeAddress, NodeTypeName $nodeTypeName, NodeAggregateId $parentNodeAggregateId, ?PropertyValuesToWrite $properties): CommandInterface

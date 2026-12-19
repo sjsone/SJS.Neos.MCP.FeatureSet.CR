@@ -23,6 +23,7 @@ use SJS\Flow\MCP\Domain\MCP\ToolConstructor;
 use SJS\Flow\MCP\FeatureSet\FeatureSetInterface;
 use SJS\Flow\MCP\Domain\MCP\Tool\Annotations;
 use SJS\Flow\MCP\Domain\MCP\Tool\Content;
+use SJS\Flow\MCP\Domain\MCP\Tool\Input;
 use SJS\Flow\MCP\JsonSchema\BooleanSchema;
 use SJS\Flow\MCP\JsonSchema\ObjectSchema;
 use SJS\Flow\MCP\JsonSchema\StringSchema;
@@ -183,7 +184,7 @@ class CopyNodeTool extends Tool implements ToolConstructor
      */
     private function parseSourceNodeAddress(array $input): NodeAddress
     {
-        $nodeAddressArray = $input['sourceNodeAddress'] ?? [];
+        $nodeAddressArray = Input::object($input['sourceNodeAddress'] ?? [], 'sourceNodeAddress');
         return NodeAddress::fromArray($nodeAddressArray);
     }
 
@@ -192,7 +193,7 @@ class CopyNodeTool extends Tool implements ToolConstructor
      */
     private function parseTargetParentAggregateId(array $input): NodeAggregateId
     {
-        $value = $input['targetParentAggregateId'] ?? '';
+        $value = Input::string($input['targetParentAggregateId'] ?? '', 'targetParentAggregateId');
         return NodeAggregateId::fromString($value);
     }
 

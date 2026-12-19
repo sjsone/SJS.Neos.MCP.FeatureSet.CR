@@ -26,6 +26,7 @@ use SJS\Flow\MCP\Domain\MCP\ToolConstructor;
 use SJS\Flow\MCP\Domain\MCP\Tool\Annotations;
 use SJS\Flow\MCP\FeatureSet\FeatureSetInterface;
 use SJS\Flow\MCP\Domain\MCP\Tool\Content;
+use SJS\Flow\MCP\Domain\MCP\Tool\Input;
 use SJS\Flow\MCP\JsonSchema\IntegerSchema;
 use SJS\Flow\MCP\JsonSchema\ObjectSchema;
 use SJS\Flow\MCP\JsonSchema\StringSchema;
@@ -83,15 +84,15 @@ class FindNodesTool extends Tool implements ToolConstructor
      */
     public function run(ServerContext $serverContext, array $input): Content
     {
-        $searchTerm = $input['searchTerm'] ?? null;
-        $propertyFilters = $input['propertyFilters'] ?? null;
+        $searchTerm = Input::optionalString($input['searchTerm'] ?? null, 'searchTerm');
+        $propertyFilters = Input::optionalStringMap($input['propertyFilters'] ?? null, 'propertyFilters');
 
         if ($searchTerm === null && $propertyFilters === null) {
             throw new \InvalidArgumentException('Provide at least one search criterion: searchTerm or propertyFilters');
         }
 
-        $nodeTypeName = isset($input['nodeType']) ? NodeTypeName::fromString($input['nodeType']) : null;
-        $limit = max(1, $input['limit'] ?? 50);
+        $nodeTypeName = isset($input['nodeType']) ? NodeTypeName::fromString(Input::string($input['nodeType'], 'nodeType')) : null;
+        $limit = max(1, Input::integer($input['limit'] ?? 50, 'limit'));
 
         $contentRepository = $this->getContentRepository($serverContext);
         $nodeTypeManager = $contentRepository->getNodeTypeManager();
@@ -108,7 +109,7 @@ class FindNodesTool extends Tool implements ToolConstructor
 
         $results = [];
 
-        $scopeAddress = $input['scope'] ?? null;
+        $scopeAddress = Input::optionalObject($input['scope'] ?? null, 'scope');
         if ($scopeAddress !== null) {
             $nodeAddress = NodeAddress::fromArray($scopeAddress);
             $subGraph = $graph->getSubgraph(

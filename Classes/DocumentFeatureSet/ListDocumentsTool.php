@@ -19,6 +19,7 @@ use SJS\Flow\MCP\Domain\MCP\ToolConstructor;
 use SJS\Flow\MCP\Domain\MCP\Tool\Annotations;
 use SJS\Flow\MCP\FeatureSet\FeatureSetInterface;
 use SJS\Flow\MCP\Domain\MCP\Tool\Content;
+use SJS\Flow\MCP\Domain\MCP\Tool\Input;
 use SJS\Flow\MCP\JsonSchema\ObjectSchema;
 use SJS\Flow\MCP\JsonSchema\StringSchema;
 use SJS\Neos\MCP\FeatureSet\CR\Trait;
@@ -71,7 +72,7 @@ class ListDocumentsTool extends Tool implements ToolConstructor
 
         $nodeTypeManager = $contentRepository->getNodeTypeManager();
 
-        $filterNodeType = $input['nodeType'] ?? 'Neos.Demo:Document';
+        $filterNodeType = Input::string($input['nodeType'] ?? 'Neos.Demo:Document', 'nodeType');
 
         if ($nodeTypeManager->getNodeType($filterNodeType) === null) {
             $this->logger->error("Unknown NodeType: $filterNodeType");

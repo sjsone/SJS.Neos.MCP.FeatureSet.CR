@@ -16,6 +16,7 @@ use SJS\Flow\MCP\FeatureSet\FeatureSetInterface;
 use Psr\Log\LoggerInterface;
 use SJS\Flow\MCP\Domain\MCP\Tool\Annotations;
 use SJS\Flow\MCP\Domain\MCP\Tool\Content;
+use SJS\Flow\MCP\Domain\MCP\Tool\Input;
 use SJS\Flow\MCP\JsonSchema\ObjectSchema;
 use SJS\Flow\MCP\JsonSchema\StringSchema;
 use SJS\Neos\MCP\FeatureSet\CR\Trait;
@@ -53,7 +54,9 @@ class ResolveNodePathTool extends Tool implements ToolConstructor
      */
     public function run(ServerContext $serverContext, array $input): Content
     {
-        $rawPath = $input['path'] ?? '';
+        $input['path'] = Input::string($input['path'] ?? null, 'path');
+
+        $rawPath = $input['path'];
 
         // Normalize: strip leading/trailing slashes and .html suffix
         $uriPath = \trim(\trim($rawPath, '/'));

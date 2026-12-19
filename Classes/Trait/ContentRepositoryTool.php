@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SJS\Neos\MCP\FeatureSet\CR\Trait;
 
+use SJS\Flow\MCP\Domain\MCP\Tool\Input;
 use Neos\ContentRepository\Core\ContentRepository;
 use Neos\ContentRepository\Core\NodeType\NodeTypeName;
 use Neos\ContentRepository\Core\Projection\ContentGraph\VisibilityConstraints;
@@ -96,7 +97,7 @@ trait ContentRepositoryTool
      */
     protected function retrieveNodeAddress(array $input): NodeAddress
     {
-        $nodeAddressArray = $input["node_address"] ?? [];
+        $nodeAddressArray = Input::object($input["node_address"] ?? [], "node_address");
         return NodeAddress::fromArray($nodeAddressArray);
     }
 
@@ -105,7 +106,7 @@ trait ContentRepositoryTool
      */
     protected function retrieveNodeTypeName(array $input): NodeTypeName
     {
-        $nodeTypeNameString = $input["node_type_name"] ?? "";
+        $nodeTypeNameString = Input::string($input["node_type_name"] ?? "", "node_type_name");
         return NodeTypeName::fromString($nodeTypeNameString);
     }
 }

@@ -20,6 +20,7 @@ use SJS\Flow\MCP\Domain\MCP\Tool\Annotations;
 use SJS\Flow\MCP\Domain\MCP\ToolConstructor;
 use SJS\Flow\MCP\FeatureSet\FeatureSetInterface;
 use SJS\Flow\MCP\Domain\MCP\Tool\Content;
+use SJS\Flow\MCP\Domain\MCP\Tool\Input;
 use SJS\Flow\MCP\JsonSchema\ObjectSchema;
 use SJS\Flow\MCP\JsonSchema\StringSchema;
 use Neos\Flow\Annotations as Flow;
@@ -65,8 +66,8 @@ class ContentTreeTool extends Tool implements ToolConstructor
      */
     public function run(ServerContext $serverContext, array $input): Content
     {
-        $nodeAddressArray = $input["node_address"];
-        $nodeTypeFilter = $input["node_type_filter"] ?? null;
+        $nodeAddressArray = Input::object($input["node_address"] ?? null, "node_address");
+        $nodeTypeFilter = Input::optionalStringList($input["node_type_filter"] ?? null, "node_type_filter");
 
         $nodeAddress = NodeAddress::fromArray($nodeAddressArray);
 
